@@ -1,8 +1,35 @@
-# AI-Enhanced Loan Approval & Risk Analytics System
+# CreditPulse AI — Loan Approval & Risk Analytics System
 
 An end-to-end credit risk and loan underwriting application built with **Python, SQLite, LightGBM, SHAP, and Streamlit**.
 
-Traditional loan approval models often act as "black boxes," giving a yes/no output without explaining why an applicant was flagged. We built this project to combine gradient-boosted risk scoring with **SHAP (SHapley Additive exPlanations)** so loan officers can inspect both portfolio-level trends and applicant-specific approval/rejection drivers in real time.
+Traditional loan approval models often operate as "black boxes," outputting an approval or rejection without explaining why an applicant was flagged. **CreditPulse AI** combines gradient-boosted risk scoring with **SHAP (SHapley Additive exPlanations)** so loan officers and risk managers can inspect both portfolio-level trends and applicant-specific decision drivers in real time.
+
+---
+
+## Live Deployments
+
+- **Enhanced Production UI (v2):** [https://creditpulseai-v2.streamlit.app/](https://creditpulseai-v2.streamlit.app/)
+- **Base Development Model (v1):** [https://creditpulseai.streamlit.app/](https://creditpulseai.streamlit.app/)
+
+---
+
+## Why We Use This System (Problem & Value Proposition)
+
+- **Eliminates Manual Bottlenecks:** Automates initial credit risk screening so loan officers can evaluate applications in seconds rather than days.
+- **Regulatory & Audit Transparency:** Financial regulations require lenders to provide clear, justifiable reasons when denying credit. SHAP feature attributions translate model predictions into plain-English approval and rejection drivers.
+- **Cost-Aware Risk Balance:** Loan defaults are an imbalanced minority class. Optimizing for **ROC-AUC, Precision, and Recall** prevents costly defaults while minimizing false rejections of creditworthy borrowers.
+- **Enterprise-Style Data Pipeline:** Uses normalized relational tables and SQL `JOIN` queries rather than flat CSV files to mirror real banking data warehouses.
+
+---
+
+## Key Use Cases
+
+1. **Automated Loan Underwriting Triage:** Instantly score incoming personal or commercial loan applications with default probability estimates.
+2. **Adverse Action & Compliance Reporting:** Generate transparent reason codes explaining how factors like Credit Score, Debt-to-Income (DTI) ratio, and past delinquencies impacted an applicant's score.
+3. **Portfolio Risk Monitoring:** Track approval rates, default distributions, and exposure across income brackets and credit tiers via interactive visual analytics.
+4. **What-If Sensitivity Simulation:** Allow loan officers to adjust loan amounts, tenures, or applicant debt levels to see how restructuring a loan changes its approval outcome.
+
+---
 
 ## Key Features
 
@@ -12,24 +39,17 @@ Traditional loan approval models often act as "black boxes," giving a yes/no out
 - **Explainable Underwriting (SHAP):** Generates local feature-attribution breakdowns for every individual applicant so decisions are transparent and auditable.
 - **Interactive Underwriter Dashboard:** A two-tab Streamlit web application featuring portfolio analytics and a live applicant risk simulator.
 
-## Project Files
+---
 
-- `data/loans.db` contains the generated applicant and credit bureau records; keep it tracked in Git so the deployed app can load it directly.
-- `generate_data.py` creates the SQLite database and populates 2,000 realistic sample records.
-- `loan_model.py` loads the relational tables, trains the LightGBM classifier, and configures SHAP explanations.
-- `train_model.py` runs the SQL join, computes the adjusted DTI feature, logs evaluation metrics, and saves `loan_model.pkl`.
-- `loan_model.pkl` is the serialized model artifact used for live inference.
-- `app.py` provides the main Streamlit dashboard with portfolio charts and an individual underwriter view with SHAP breakdowns.
-- `streamlit_app.py` runs the standalone interactive prediction interface.
-- `requirements.txt` lists all required Python dependencies.
+## Project Structure
 
-## Set up on Windows
-
-From this project folder, run:
-
-```powershell
-uv venv
-uv pip install --python .venv\Scripts\python.exe -r requirements.txt
-.\.venv\Scripts\python.exe generate_data.py
-.\.venv\Scripts\python.exe train_model.py
-.\.venv\Scripts\streamlit.exe run app.py
+```text
+├── data/
+│   └── loans.db            # SQLite relational database (applicants & credit_history tables)
+├── generate_data.py        # Generates 2,000+ realistic records and populates data/loans.db
+├── loan_model.py           # Configures LightGBM training logic and SHAP explainability
+├── train_model.py          # Executes SQL JOINs, engineers DTI features, logs metrics, saves model
+├── loan_model.pkl          # Serialized model artifact used for real-time inference
+├── app.py                  # Main Streamlit application (Portfolio Analytics + Live Underwriter)
+├── streamlit_app.py        # Standalone interactive prediction interface
+└── requirements.txt        # Python dependencies for local and cloud deployment
